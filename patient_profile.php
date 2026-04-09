@@ -61,10 +61,35 @@ if (!$patient) {
             </div>
         </div>
 
-        <!-- Right: Clinical Timeline -->
+        <!-- Right: Clinical Timeline & Charts -->
         <div>
+            <!-- Vitals Trend Chart (New Polish) -->
+            <?php
+            // Fetch Last 10 Triage Records for Charting
+            $v_stmt = $conn->prepare("SELECT created_at, weight, bp_sys, bp_dia, pulse FROM triage WHERE patient_id = ? ORDER BY created_at ASC LIMIT 10");
+            $v_stmt->bind_param("i", $patient_id);
+            $v_stmt->execute();
+            $v_res = $v_stmt->get_result();
+            
+            $dates = []; $weights = []; $bp_sys = []; $bp_dia = []; $pulses = [];
+            while($v = $v_res->fetch_assoc()) {
+                $dates[] = date('M d', strtotime($v['created_at']));
+                $weights[] = $v['weight'];
+                $bp_sys[] = $v['bp_sys'];
+                $bp_dia[] = $v['bp_dia'];
+                $pulses[] = $v['pulse'];
+            }
+            ?>
+            
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3 class="card-title"><i class="fas fa-chart-area"></i> Clinical Vitals Trends (Last 10 Visits)</h3>
+                <div style="height: 250px;">
+                    <canvas id="vitalsChart"></canvas>
+                </div>
+            </div>
+
             <div class="card">
-                <h3 class="card-title">Clinical Timeline</h3>
+                <h3 class="card-title"><i class="fas fa-history"></i> Clinical Timeline</h3>
                 
                 <div class="timeline" style="position: relative; padding-left: 30px; margin-top: 20px;">
                     <div style="position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: #eee;"></div>
@@ -85,14 +110,14 @@ if (!$patient) {
 
                     if ($timeline->num_rows > 0) {
                         while($entry = $timeline->fetch_assoc()) {
-                            $icon = ($entry['type'] == 'consult') ? 'fa-user-md' : 'fa-stethoscope';
+                            $icon = ($entry['type'] == 'consult') ? 'fa-user-md' : 'fa-heartbeat';
                             $color = ($entry['type'] == 'consult') ? 'var(--secondary)' : 'var(--primary)';
                             ?>
                             <div style="position: relative; margin-bottom: 30px;">
                                 <div style="position: absolute; left: -29px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: <?php echo $color; ?>; border: 4px solid white; box-shadow: 0 0 0 2px #eee;"></div>
                                 <div style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 5px;"><?php echo date('D, M d, Y - H:i', strtotime($entry['created_at'])); ?></div>
-                                <div class="card" style="margin: 0; padding: 15px; background: #fafafa;">
-                                    <h4 style="margin-bottom: 5px; color: <?php echo $color; ?>;"><i class="fas <?php echo $icon; ?>"></i> <?php echo $entry['title']; ?></h4>
+                                <div class="card" style="margin: 0; padding: 18px; background: #fafafa; border: 1px solid rgba(0,0,0,0.02);">
+                                    <h4 style="margin-bottom: 5px; color: <?php echo $color; ?>; font-family: 'Outfit', sans-serif;"><i class="fas <?php echo $icon; ?>"></i> <?php echo $entry['title']; ?></h4>
                                     <p style="font-size: 0.9rem; color: #555;"><?php echo $entry['subtitle']; ?></p>
                                 </div>
                             </div>
@@ -108,4 +133,73 @@ if (!$patient) {
     </div>
 </div>
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('vitalsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: <?php echo json_encode($dates); ?>,
+            datasets: [
+                {
+                    label: 'Weight (kg)',
+                    data: <?php echo json_encode($weights); ?>,
+                    borderColor: '#263238',
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'Systolic BP',
+                    data: <?php echo json_encode($bp_sys); ?>,
+                    borderColor: '#009688',
+                    backgroundColor: 'rgba(0, 150, 136, 0.05)',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                    yAxisID: 'y1'
+                },
+                {
+                    label: 'Diastolic BP',
+                    data: <?php echo json_encode($bp_dia); ?>,
+                    borderColor: '#4db6ac',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    fill: false,
+                    tension: 0.4,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Inter' } } }
+            },
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: { display: true, text: 'Weight (kg)' },
+                    grid: { display: false }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: { display: true, text: 'BP (mmHg)' },
+                    grid: { color: 'rgba(0,0,0,0.02)' }
+                },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+});
+</script>
+
 <?php require_once 'footer.php'; ?>
+

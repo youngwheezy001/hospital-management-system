@@ -1,6 +1,10 @@
 <?php
 // AfyaSmart HMS Configuration
 // Powered by Tustar Co.
+header("X-Frame-Options: DENY");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
+header("Referrer-Policy: strict-origin-when-cross-origin");
 
 define('APP_NAME', 'AfyaSmart HMS');
 define('APP_VERSION', '1.0.0');
@@ -13,8 +17,8 @@ define('COLOR_SECONDARY', '#263238'); // Deep Sea/Dark Grey
 // M-Pesa Safaricom API Credentials (Sandbox/Test)
 define('MPESA_SHORTCODE', '174379');
 define('MPESA_PASSKEY', 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919');
-define('MPESA_CONSUMER_KEY', 'vGjXG...U_KEY_HERE'); // Needs actual sandbox key for real use
-define('MPESA_CONSUMER_SECRET', 'Xo9Y...SECRET_HERE');
+define('MPESA_CONSUMER_KEY', 'PXmRp65JrWkvG2jJQbVrZvj9AZtYvKLrGbbzJeiopP1Bn5Nx'); // Needs actual sandbox key for real use
+define('MPESA_CONSUMER_SECRET', 'bUDWMLvAv8SSWVBeBetJSw1rOFJb6lCmxifJNUxClXszT4JJZMyJIO1Y4EsZMOCC');
 define('MPESA_CALLBACK_URL', 'https://yourdomain.com/mpesa_callback.php');
 
 // Branch Settings (Default Branch)

@@ -71,10 +71,21 @@ if (isset($_POST['confirm_payment'])) {
 
     <?php if (isset($message)) echo $message; ?>
 
+    <div id="payment_polling_status" style="display: none; margin-bottom: 2rem;">
+        <div class="card" style="border-left: 5px solid var(--primary); background: #f0fdf4; display: flex; align-items: center; gap: 20px;">
+            <div class="spinner" style="width: 30px; height: 30px; border: 3px solid rgba(0, 150, 136, 0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+            <div>
+                <h4 style="color: var(--primary); margin-bottom: 5px;">Waiting for M-Pesa Payment...</h4>
+                <p style="font-size: 0.85rem; color: #555;">Please complete the transaction on your phone. System is listening for confirmation.</p>
+            </div>
+        </div>
+    </div>
+
     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 20px;">
         <!-- Invoice Summary -->
         <div class="card">
-            <h3 class="card-title">Invoice: <?php echo $bill_no; ?> (Patient: <?php echo $patient_name; ?>)</h3>
+            <h3 class="card-title"><i class="fas fa-file-invoice"></i> Bill #<?php echo $bill_no; ?> Summary</h3>
+            <div style="margin-bottom: 10px; font-size: 0.9rem; color: var(--text-light);">Patient: <strong style="color: var(--secondary);"><?php echo $patient_name; ?></strong></div>
             <table style="margin-bottom: 30px;">
                 <thead>
                     <tr>
@@ -100,66 +111,120 @@ if (isset($_POST['confirm_payment'])) {
                         }
                     } else {
                         // Mock items if empty for demo
-                        echo "<tr><td>Consultation</td><td>OPD</td><td>1</td><td>500.00</td><td>500.00</td></tr>";
-                        echo "<tr><td>Lab: Malaria BS</td><td>Lab</td><td>1</td><td>350.00</td><td>350.00</td></tr>";
-                        echo "<tr><td>Drug: Co-Artem</td><td>Pharmacy</td><td>24</td><td>40.00</td><td>960.00</td></tr>";
+                        echo "<tr><td>General Consultation</td><td>OPD</td><td>1</td><td>500.00</td><td>500.00</td></tr>";
+                        echo "<tr><td>Malaria BS Lab Test</td><td>Lab</td><td>1</td><td>350.00</td><td>350.00</td></tr>";
+                        echo "<tr><td>Co-Artem (24s)</td><td>Pharmacy</td><td>1</td><td>960.00</td><td>960.00</td></tr>";
                     }
                     ?>
-                    <tr style="border-top: 2px solid #333; font-weight: bold;">
-                        <td colspan="4" style="text-align: right; padding-top: 20px;">TOTAL DUE</td>
-                        <td style="padding-top: 20px;">KSh <?php echo number_format($total, 2); ?></td>
+                    <tr style="border-top: 2px solid #eee; font-weight: bold;">
+                        <td colspan="4" style="text-align: right; padding-top: 25px; font-size: 1.1rem; color: var(--text-light);">Total Due</td>
+                        <td style="padding-top: 25px; font-size: 1.4rem; color: var(--secondary); font-family: 'Outfit';">KSh <?php echo number_format($total, 2); ?></td>
                     </tr>
                 </tbody>
             </table>
             
             <div style="display: flex; justify-content: flex-end; gap: 15px;">
-                <button class="btn" style="background: #eee;"><i class="fas fa-print"></i> Print Proforma</button>
-                <button class="btn" style="background: #eee; color: var(--danger);"><i class="fas fa-times-circle"></i> Cancel Invoice</button>
+                <button class="btn" style="background: #f8f9fa;"><i class="fas fa-print"></i> Print Proforma</button>
+                <button class="btn" style="background: transparent; color: var(--danger);"><i class="fas fa-trash-alt"></i></button>
             </div>
         </div>
 
         <!-- Payment Actions -->
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             <div class="card" style="border-top: 5px solid var(--primary);">
-                <h3 class="card-title">Settle Payment</h3>
-                <form method="POST">
-                    <input type="hidden" name="amount" value="1810">
+                <h3 class="card-title">Settle Transaction</h3>
+                <form method="POST" id="paymentForm">
+                    <input type="hidden" name="amount" value="<?php echo $total; ?>">
                     <div class="form-group">
-                        <label>Select Payment Method</label>
+                        <label>Payment Channel</label>
                         <select name="method" id="pay_method">
-                            <option value="mpesa">M-Pesa (STK Push)</option>
-                            <option value="cash">Cash Payment</option>
-                            <option value="insurance">Insurance (NHIF/SHIF)</option>
-                            <option value="bank">Bank Transfer / Card</option>
+                            <option value="mpesa">M-Pesa STK Push</option>
+                            <option value="cash">Cash Tendered</option>
+                            <option value="insurance">Insurance Claim</option>
+                            <option value="bank">Bank Transfer</option>
                         </select>
                     </div>
                     
                     <div id="mpesa_fields">
                         <div class="form-group">
-                            <label>M-Pesa Phone Number (254XXXXXXXXX)</label>
+                            <label>Customer Mobile No.</label>
                             <input type="text" name="phone" placeholder="e.g. 254712345678" required>
                         </div>
-                        <button type="submit" name="send_stk" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
-                            <i class="fas fa-mobile-alt"></i> Send M-Pesa STK Push
+                        <button type="submit" name="send_stk" class="btn btn-primary" style="width: 100%; margin-bottom: 12px;">
+                            <i class="fas fa-paper-plane"></i> Initiate STK Push
                         </button>
                     </div>
 
                     <button type="submit" name="confirm_payment" class="btn" style="width: 100%; background: var(--success); color: white;">
-                        <i class="fas fa-check-double"></i> Confirm Payment Received
+                        <i class="fas fa-check-double"></i> Manual Confirmation
                     </button>
                 </form>
             </div>
 
-            <div class="card" style="background: #fdfdfd; border: 1px dashed #ccc;">
-                <h3 class="card-title" style="font-size: 0.9rem;">Insurance Authorization</h3>
+            <div class="card" style="background: #fcfcfc; border: 1px dashed rgba(0,0,0,0.1);">
+                <h4 class="card-title" style="font-size: 0.9rem;">Insurance Integration</h4>
                 <div class="form-group">
-                    <label style="font-size: 0.8rem;">NHIF / SHIF Card No.</label>
-                    <input type="text" placeholder="Enter Card Number..." style="padding: 8px; font-size: 0.9rem;">
+                    <label style="font-size: 0.75rem;">NHIF / SHIF Card Number</label>
+                    <input type="text" placeholder="Card ID..." style="font-size: 0.9rem;">
                 </div>
-                <button class="btn" style="width: 100%; font-size: 0.8rem; background: var(--secondary); color: white;">Verify Insurance Online</button>
+                <button class="btn" style="width: 100%; font-size: 0.8rem; background: var(--secondary); color: white;">Verify Member Status</button>
             </div>
         </div>
     </div>
 </div>
 
+<audio id="successSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+
+<style>
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const billId = <?php echo $bill_id; ?>;
+    const isStkSent = <?php echo isset($_POST['send_stk']) ? 'true' : 'false'; ?>;
+    const statusBox = document.getElementById('payment_polling_status');
+    const successSound = document.getElementById('successSound');
+
+    if (isStkSent) {
+        statusBox.style.display = 'block';
+        startPolling();
+    }
+
+    function startPolling() {
+        const interval = setInterval(async () => {
+            try {
+                const response = await fetch(`api_check_payment.php?bill_id=${billId}`);
+                const data = await response.json();
+
+                if (data.status === 'success' && data.payment_status === 'paid') {
+                    clearInterval(interval);
+                    successSound.play();
+                    
+                    // Show success state in poller box
+                    statusBox.innerHTML = `
+                        <div class="card" style="border-left: 5px solid var(--success); background: #ecfdf5; display: flex; align-items: center; gap: 20px;">
+                            <i class="fas fa-check-circle" style="font-size: 2rem; color: var(--success);"></i>
+                            <div>
+                                <h4 style="color: var(--success); margin-bottom: 5px;">Payment Verified!</h4>
+                                <p style="font-size: 0.85rem; color: #555;">Redirecting to official receipt in 2 seconds...</p>
+                            </div>
+                        </div>`;
+                    
+                    setTimeout(() => {
+                        // Open receipt in new tab per user request
+                        window.open(`receipt.php?id=${billId}`, '_blank');
+                        // Reset the current page to the billing history
+                        window.location.href = 'billing.php';
+                    }, 2000);
+                }
+            } catch (error) {
+                console.error("Polling Error:", error);
+            }
+        }, 3000); // Poll every 3 seconds
+    }
+});
+</script>
+
 <?php require_once 'footer.php'; ?>
+

@@ -47,7 +47,13 @@ class Mpesa {
         $password = base64_encode($this->shortCode . $this->passkey . $timestamp);
         $url = $this->baseUrl . "/mpesa/stkpush/v1/processrequest";
         
-        $phone = preg_replace('/^0/', '254', $phone); // Format to 254XXXXXXXXX
+        // Industrial Phone Normalization: +07... -> 2547...
+        $phone = preg_replace('/[+\s-]/', '', $phone); // Remove +, spaces, dashes
+        if (str_starts_with($phone, '0')) {
+            $phone = '254' . substr($phone, 1);
+        } elseif (!str_starts_with($phone, '254')) {
+            $phone = '254' . $phone;
+        }
         
         $curl_post_data = [
             "BusinessShortCode" => $this->shortCode,

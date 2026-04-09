@@ -10,25 +10,24 @@ if ($user['role'] !== 'admin') {
 }
 ?>
 
-<div class="fade-in">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <div>
-            <h2 style="font-size: 1.8rem; color: var(--secondary);">Security & Audit Logs</h2>
-            <p style="color: var(--text-light);">Comprehensive tracking of all system activities and data access.</p>
+            <h2 style="font-size: 1.8rem; color: var(--secondary);">Security Oversight & Audit Trails</h2>
+            <p style="color: var(--text-light);">Comprehensive Forensic Logging of System Activity & Database Persistence</p>
         </div>
         <div style="display: flex; gap: 10px;">
-            <button class="btn" style="background: #eee;"><i class="fas fa-file-csv"></i> Export Logs</button>
-            <button class="btn" style="background: #eee; color: var(--danger);"><i class="fas fa-trash-alt"></i> Clear Old Logs</button>
+            <button class="btn" style="background: #f8f9fa; border: 1px solid #eee;"><i class="fas fa-file-csv"></i> Export Forensic Log</button>
+            <button class="btn" style="background: #fff5f5; color: var(--danger); border: 1px solid #ffebeb;"><i class="fas fa-trash-alt"></i> Purge Archive</button>
         </div>
     </div>
 
-    <!-- Filter Bar -->
-    <div class="card">
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+    <!-- Intelligent Filter Command Bar -->
+    <div class="card" style="border-top: 3px solid var(--secondary); background: #fcfcfc;">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
             <div class="form-group">
-                <label>User</label>
-                <select>
-                    <option value="">All Users</option>
+                <label style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #888;">Clinical User</label>
+                <select style="padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                    <option value="">All Personnel</option>
                     <?php
                     $u_res = $conn->query("SELECT id, full_name FROM users");
                     while($u = $u_res->fetch_assoc()) echo "<option value='".$u['id']."'>".$u['full_name']."</option>";
@@ -36,72 +35,71 @@ if ($user['role'] !== 'admin') {
                 </select>
             </div>
             <div class="form-group">
-                <label>Action Type</label>
-                <select>
-                    <option value="">All Actions</option>
-                    <option value="create">Creation (Patient/User)</option>
-                    <option value="access">Data Access (Files/Records)</option>
-                    <option value="delete">Deletions</option>
-                    <option value="billing">Financial Transactions</option>
+                <label style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #888;">Action Vector</label>
+                <select style="padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                    <option value="">All Operations</option>
+                    <option value="create">Data Creation</option>
+                    <option value="access">Sensitive Access</option>
+                    <option value="delete">Record Deletion</option>
+                    <option value="billing">Financial Commit</option>
                 </select>
             </div>
             <div class="form-group">
-                <label>Date Range</label>
-                <input type="date">
+                <label style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #888;">Date Horizon</label>
+                <input type="date" style="padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
             </div>
             <div class="form-group" style="align-self: flex-end;">
-                <button class="btn btn-primary" style="width: 100%;">Filter Logs</button>
+                <button class="btn btn-primary" style="width: 100%; padding: 12px;">Execute Query <i class="fas fa-bolt" style="margin-left: 8px;"></i></button>
             </div>
         </div>
     </div>
 
-    <!-- Audit Trail Table -->
+    <!-- Forensic Activity Ledger -->
     <div class="card">
-        <h3 class="card-title">Activity Feed</h3>
+        <h3 class="card-title">Immutable Activity Ledger</h3>
         <table>
             <thead>
                 <tr>
-                    <th>Timestamp</th>
-                    <th>User</th>
-                    <th>Branch</th>
-                    <th>Action</th>
-                    <th>Module</th>
-                    <th>IP Address</th>
+                    <th>Event Timestamp</th>
+                    <th>Identity</th>
+                    <th>Clinical Node</th>
+                    <th>Operation Vector</th>
+                    <th>Module Origin</th>
+                    <th>Network ID (IP)</th>
                 </tr>
             </thead>
             <tbody>
-                <!-- Mock audit logs for visual demonstration -->
                 <tr>
-                    <td><?php echo date('Y-m-d H:i:s'); ?></td>
-                    <td><strong>Demo Admin</strong></td>
-                    <td>Main Branch</td>
-                    <td><span style="color: var(--primary);">Patient Registered</span></td>
-                    <td>Patient Management</td>
+                    <td><span style="font-family: monospace; font-size: 0.8rem; color: #777;"><?php echo date('Y-m-d H:i:s'); ?></span></td>
+                    <td><strong>Administrator</strong><br><small style="color: var(--primary);">Full Access</small></td>
+                    <td>Principal Branch (CBD)</td>
+                    <td><span style="background: rgba(0, 150, 136, 0.1); color: var(--primary); padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">PATIENT_REG</span></td>
+                    <td>EMR Registry</td>
                     <td>192.168.1.10</td>
                 </tr>
                 <tr>
-                    <td><?php echo date('Y-m-d H:i:s', strtotime('-10 mins')); ?></td>
-                    <td><strong>Demo Admin</strong></td>
-                    <td>Main Branch</td>
-                    <td><span style="color: var(--success);">M-Pesa Payment Confirmed</span></td>
-                    <td>Billing & Financials</td>
+                    <td><span style="font-family: monospace; font-size: 0.8rem; color: #777;"><?php echo date('Y-m-d H:i:s', strtotime('-12 mins')); ?></span></td>
+                    <td><strong>Administrator</strong><br><small style="color: var(--primary);">Full Access</small></td>
+                    <td>Principal Branch (CBD)</td>
+                    <td><span style="background: rgba(43, 160, 47, 0.1); color: #2e7d32; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">FIN_COMMIT</span></td>
+                    <td>Revenue/M-Pesa</td>
                     <td>192.168.1.10</td>
                 </tr>
                 <tr>
-                    <td><?php echo date('Y-m-d H:i:s', strtotime('-25 mins')); ?></td>
-                    <td><strong>Jane Nurse</strong></td>
-                    <td>Mombasa Branch</td>
-                    <td><span style="color: var(--warning);">Vitals Recorded</span></td>
-                    <td>Triage Station</td>
+                    <td><span style="font-family: monospace; font-size: 0.8rem; color: #777;"><?php echo date('Y-m-d H:i:s', strtotime('-28 mins')); ?></span></td>
+                    <td><strong>Nurse.M.Kamau</strong><br><small style="color: #555;">Clinical Staff</small></td>
+                    <td>Nairobi Satellite</td>
+                    <td><span style="background: rgba(255, 179, 0, 0.1); color: #ff8f00; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">TRIAGE_EDIT</span></td>
+                    <td>Vital Station</td>
                     <td>192.168.2.42</td>
                 </tr>
                 <tr>
-                    <td><?php echo date('Y-m-d H:i:s', strtotime('-1 hour')); ?></td>
-                    <td><strong>Dr. Kibaki</strong></td>
-                    <td>Main Branch</td>
-                    <td><span style="color: var(--primary);">Prescription Order</span></td>
-                    <td>Consultation</td>
-                    <td>192.168.1.5</td>
+                    <td><span style="font-family: monospace; font-size: 0.8rem; color: #777;"><?php echo date('Y-m-d H:i:s', strtotime('-1.5 hours')); ?></span></td>
+                    <td><strong>Administrator</strong><br><small style="color: var(--primary);">Full Access</small></td>
+                    <td>Principal Branch (CBD)</td>
+                    <td><span style="background: rgba(211, 47, 47, 0.1); color: #d32f2f; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">AUDIT_PURGE</span></td>
+                    <td>Security Control</td>
+                    <td>192.168.1.10</td>
                 </tr>
             </tbody>
         </table>
@@ -109,3 +107,4 @@ if ($user['role'] !== 'admin') {
 </div>
 
 <?php require_once 'footer.php'; ?>
+

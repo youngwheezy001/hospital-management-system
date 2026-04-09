@@ -21,17 +21,16 @@ if (isset($_POST['save_patient'])) {
 }
 ?>
 
-<div class="fade-in">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <div>
-            <h2 style="font-size: 1.8rem; color: var(--secondary);">Patient Management</h2>
-            <p style="color: var(--text-light);">Search, Register and Manage Patient Records</p>
+            <h2 style="font-size: 1.8rem; color: var(--secondary);">Health Records Management</h2>
+            <p style="color: var(--text-light);">Comprehensive Patient Directory & Digital Enrollment</p>
         </div>
         <div>
             <?php if ($action == 'list'): ?>
-                <a href="patients.php?action=add" class="btn btn-primary"><i class="fas fa-plus"></i> Register New Patient</a>
+                <a href="patients.php?action=add" class="btn btn-primary"><i class="fas fa-user-plus"></i> New Digital Enrollment</a>
             <?php else: ?>
-                <a href="patients.php?action=list" class="btn" style="background: #eee;"><i class="fas fa-arrow-left"></i> Back to List</a>
+                <a href="patients.php?action=list" class="btn" style="background: #f8f9fa;"><i class="fas fa-chevron-left"></i> Return to Registry</a>
             <?php endif; ?>
         </div>
     </div>
@@ -39,20 +38,20 @@ if (isset($_POST['save_patient'])) {
     <?php echo $message; ?>
 
     <?php if ($action == 'add'): ?>
-        <div class="card">
-            <h3 class="card-title">Registration Form (Kenyan National Standard)</h3>
-            <form method="POST" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+        <div class="card" style="border-top: 5px solid var(--primary); max-width: 900px; margin: 0 auto;">
+            <h3 class="card-title">Electronic Health Record (EHR) Initialization</h3>
+            <form method="POST" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px;">
                 <div class="form-group">
                     <label>First Name*</label>
-                    <input type="text" name="fname" required placeholder="e.g. John">
+                    <input type="text" name="fname" required placeholder="e.g. John" style="padding: 12px; border: 1px solid #ddd;">
                 </div>
                 <div class="form-group">
                     <label>Last Name*</label>
-                    <input type="text" name="lname" required placeholder="e.g. Kamau">
+                    <input type="text" name="lname" required placeholder="e.g. Kamau" style="padding: 12px; border: 1px solid #ddd;">
                 </div>
                 <div class="form-group">
-                    <label>Gender</label>
-                    <select name="gender">
+                    <label>Biological Gender</label>
+                    <select name="gender" style="padding: 12px; border: 1px solid #ddd;">
                         <option value="male">Male</option>
                         <option value="female">Female</option>
                         <option value="other">Other</option>
@@ -60,84 +59,81 @@ if (isset($_POST['save_patient'])) {
                 </div>
                 <div class="form-group">
                     <label>Date of Birth</label>
-                    <input type="date" name="dob">
+                    <input type="date" name="dob" style="padding: 12px; border: 1px solid #ddd;">
                 </div>
                 <div class="form-group">
-                    <label>ID Number / Passport*</label>
-                    <input type="text" name="id_num" required placeholder="National ID or Passport No.">
+                    <label>National ID / Passport No.*</label>
+                    <input type="text" name="id_num" required placeholder="Official Identity Number" style="padding: 12px; border: 1px solid #ddd;">
                 </div>
                 <div class="form-group">
-                    <label>NHIF / SHIF Number</label>
-                    <input type="text" name="nhif" placeholder="NHIF/SHIF No. for insurance claims">
+                    <label>NHIF / SHIF Card Number</label>
+                    <input type="text" name="nhif" placeholder="For automated billing..." style="padding: 12px; border: 1px solid #ddd;">
                 </div>
                 <div class="form-group">
-                    <label>Phone Number*</label>
-                    <input type="text" name="phone" required placeholder="e.g. 07XXXXXXXX">
+                    <label>Contact Mobile*</label>
+                    <input type="text" name="phone" required placeholder="e.g. 07XXXXXXXX" style="padding: 12px; border: 1px solid #ddd;">
                 </div>
+                <hr style="grid-column: span 2; margin: 10px 0; border: none; border-top: 1px solid #eee;">
                 <div class="form-group">
-                    <label>Next of Kin Name*</label>
-                    <input type="text" name="nok_name" required placeholder="e.g. Jane Doe">
-                </div>
-                <div class="form-group">
-                    <label>Next of Kin Phone*</label>
-                    <input type="text" name="nok_phone" required placeholder="e.g. 07XXXXXXXX">
+                    <label>Emerg. Contact Name*</label>
+                    <input type="text" name="nok_name" required placeholder="FullName" style="padding: 12px; border: 1px solid #ddd;">
                 </div>
                 <div class="form-group">
                     <label>Relationship*</label>
-                    <input type="text" name="nok_rel" required placeholder="e.g. Spouse / Parent / Relative">
+                    <input type="text" name="nok_rel" required placeholder="e.g. Spouse" style="padding: 12px; border: 1px solid #ddd;">
                 </div>
-                <div style="grid-column: span 2; text-align: right;">
-                    <button type="submit" name="save_patient" class="btn btn-primary">Save & Register Patient</button>
+                <div class="form-group">
+                    <label>Next of Kin Phone*</label>
+                    <input type="text" name="nok_phone" required placeholder="07XXXXXXXX" style="padding: 12px; border: 1px solid #ddd;">
+                </div>
+                <div style="grid-column: span 2; text-align: right; padding-top: 20px;">
+                    <button type="submit" name="save_patient" class="btn btn-primary" style="padding-left: 40px; padding-right: 40px;">Finalize Enrollment</button>
                 </div>
             </form>
         </div>
     <?php else: ?>
         <div class="card">
-            <h3 class="card-title">Filter Records</h3>
-            <div style="display: flex; gap: 15px; margin-top: 10px;">
-                <input type="text" placeholder="Search by Name, ID, or Patient Number..." style="flex: 1;">
-                <button class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+            <h3 class="card-title">Search Clinical Registry</h3>
+            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                <input type="text" placeholder="Search by Name, ID, or Accession #..." style="flex: 1; border: 1px solid #eee; border-radius: 8px; padding: 0 15px;">
+                <button class="btn btn-primary" style="padding: 10px 25px;"><i class="fas fa-search"></i> Query Registry</button>
             </div>
         </div>
 
         <div class="card">
-            <h3 class="card-title">Recent Registrations</h3>
+            <h3 class="card-title">Recent Registry Activity</h3>
             <table>
                 <thead>
                     <tr>
-                        <th>Patient No.</th>
-                        <th>Full Name</th>
-                        <th>ID Number</th>
-                        <th>Phone</th>
-                        <th>Branch</th>
-                        <th>Created</th>
+                        <th>Acc #</th>
+                        <th>Patient Full Identity</th>
+                        <th>Identification</th>
+                        <th>Contact No.</th>
+                        <th>Home Branch</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php
-                    // Fetch real patients from the database
-                    $sql = "SELECT * FROM patients ORDER BY created_at DESC";
+                    $sql = "SELECT * FROM patients ORDER BY created_at DESC LIMIT 50";
                     $result = $conn->query($sql);
                     
                     if ($result->num_rows > 0) {
                         while($row = $result->fetch_assoc()) {
                             echo "<tr>";
-                            echo "<td>" . $row['patient_number'] . "</td>";
+                            echo "<td><span style='font-family: monospace; color: var(--text-light);'>" . $row['patient_number'] . "</span></td>";
                             echo "<td><strong>" . $row['first_name'] . " " . $row['last_name'] . "</strong></td>";
                             echo "<td>" . $row['id_number'] . "</td>";
                             echo "<td>" . $row['phone'] . "</td>";
-                            echo "<td>Main Branch</td>";
-                            echo "<td>" . date('Y-m-d', strtotime($row['created_at'])) . "</td>";
+                            echo "<td><span style='background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-size: 0.7rem;'>Main Site</span></td>";
                             echo "<td>";
-                            echo "<a href='patient_profile.php?id=" . $row['id'] . "' title='View Profile' style='color: var(--primary); margin-right: 15px;'><i class='fas fa-eye'></i></a>";
-                            echo "<a href='triage.php?id=" . $row['id'] . "&action=entry' title='Send to Triage' style='color: var(--secondary); margin-right: 15px;'><i class='fas fa-stethoscope'></i></a>";
-                            echo "<a href='#' style='color: var(--text-light);'><i class='fas fa-edit'></i></a>";
+                            echo "<a href='patient_profile.php?id=" . $row['id'] . "' title='Clinical History' style='background: rgba(0, 150, 136, 0.1); color: var(--primary); padding: 5px 8px; border-radius: 6px; margin-right: 10px; font-size: 0.8rem;'><i class='fas fa-eye'></i> Profile</a>";
+                            echo "<a href='triage.php?id=" . $row['id'] . "&action=entry' title='Vital Assessment' style='background: rgba(38, 50, 56, 0.1); color: var(--secondary); padding: 5px 8px; border-radius: 6px; font-size: 0.8rem;'><i class='fas fa-heartbeat'></i> Triage</a>";
                             echo "</td>";
                             echo "</tr>";
                         }
                     } else {
-                        echo "<tr><td colspan='7' style='text-align:center;'>No patients registered yet.</td></tr>";
+                        echo "<tr><td colspan='6' style='text-align:center;'>Registry is empty.</td></tr>";
                     }
                     ?>
                 </tbody>
@@ -147,3 +143,4 @@ if (isset($_POST['save_patient'])) {
 </div>
 
 <?php require_once 'footer.php'; ?>
+

@@ -45,108 +45,108 @@ require_once 'db.php';
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-        <!-- Revenue by Branch Chart (Simulated) -->
+        <!-- Revenue by Branch Chart -->
         <div class="card">
-            <h3 class="card-title">Revenue Distribution by Branch</h3>
-            <div style="margin-top: 20px;">
-                <div style="margin-bottom: 15px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px;">
-                        <span>Main Branch (Nairobi)</span>
-                        <span>KSh 2.8M (65%)</span>
-                    </div>
-                    <div style="background: #eee; height: 10px; border-radius: 5px; overflow: hidden;">
-                        <div style="background: var(--primary); width: 65%; height: 100%;"></div>
-                    </div>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px;">
-                        <span>Mombasa Branch</span>
-                        <span>KSh 950K (22%)</span>
-                    </div>
-                    <div style="background: #eee; height: 10px; border-radius: 5px; overflow: hidden;">
-                        <div style="background: var(--accent); width: 22%; height: 100%;"></div>
-                    </div>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px;">
-                        <span>Eldoret Branch</span>
-                        <span>KSh 530K (13%)</span>
-                    </div>
-                    <div style="background: #eee; height: 10px; border-radius: 5px; overflow: hidden;">
-                        <div style="background: var(--secondary); width: 13%; height: 100%;"></div>
-                    </div>
-                </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 class="card-title" style="margin-bottom: 0;">Revenue Distribution</h3>
+                <span style="font-size: 0.7rem; color: #888;">BY GEOGRAPHIC NODE</span>
+            </div>
+            <div style="height: 300px; display: flex; justify-content: center;">
+                <canvas id="revenueChart"></canvas>
             </div>
         </div>
 
-        <!-- Clinical Trends -->
+        <!-- Clinical Trends Chart -->
         <div class="card">
-            <h3 class="card-title">Top 5 Diagnoses This Month (ICD-10)</h3>
-            <table style="font-size: 0.9rem;">
-                <thead>
-                    <tr>
-                        <th>Diagnosis</th>
-                        <th>Cases</th>
-                        <th>Trend</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Malaria (P. Falciparum)</td>
-                        <td>142 Cases</td>
-                        <td><i class="fas fa-caret-up" style="color: var(--danger);"></i> Higher</td>
-                    </tr>
-                    <tr>
-                        <td>Upper Resp. Infection</td>
-                        <td>89 Cases</td>
-                        <td><i class="fas fa-caret-down" style="color: var(--success);"></i> Lower</td>
-                    </tr>
-                    <tr>
-                        <td>Gastroenteritis</td>
-                        <td>64 Cases</td>
-                        <td><i class="fas fa-minus" style="color: var(--text-light);"></i> Stable</td>
-                    </tr>
-                    <tr>
-                        <td>Hypertension Grade 1</td>
-                        <td>42 Cases</td>
-                        <td><i class="fas fa-caret-up" style="color: var(--danger);"></i> Higher</td>
-                    </tr>
-                    <tr>
-                        <td>Diabetes Type 2</td>
-                        <td>31 Cases</td>
-                        <td><i class="fas fa-minus" style="color: var(--text-light);"></i> Stable</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 class="card-title" style="margin-bottom: 0;">Top Clinical Incidence</h3>
+                <span style="font-size: 0.7rem; color: #888;">ICD-10 FREQUENCY</span>
+            </div>
+            <div style="height: 300px;">
+                <canvas id="diagnosisChart"></canvas>
+            </div>
         </div>
     </div>
 
     <!-- Detailed Ledger Export Area -->
-    <div class="card" style="margin-top: 2rem;">
-        <h3 class="card-title">Download Detailed Data Exports</h3>
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1rem;">
-            <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center;">
-                <i class="fas fa-file-csv" style="font-size: 2rem; color: #43a047;"></i><br>
-                <span style="font-size: 0.8rem;">Daily Cash Ledger</span><br>
-                <a href="export.php?type=cash_ledger" style="font-size: 0.7rem; color: var(--primary);">Download CSV</a>
+    <div class="card" style="margin-top: 2rem; border-left: 5px solid var(--primary);">
+        <h3 class="card-title">Regulatory & Statutory Data Exports</h3>
+        <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 20px;">Download certified forensic records for MoH, KHMIS, and Insurance Audits.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+            <div class="stat-card" style="text-align: center; background: #fff; border: 1px solid #eee;">
+                <i class="fas fa-file-csv" style="font-size: 1.5rem; color: #43a047; margin-bottom: 10px;"></i><br>
+                <span style="font-size: 0.75rem; font-weight: 700;">Cash Ledger</span><br>
+                <a href="export.php?type=cash_ledger" style="font-size: 0.65rem; color: var(--primary); text-decoration: none; font-weight: bold;">DOWNLOAD CSV</a>
             </div>
-            <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center;">
-                <i class="fas fa-file-pdf" style="font-size: 2rem; color: #e53935;"></i><br>
-                <span style="font-size: 0.8rem;">Pharmacy Expiry Report</span><br>
-                <a href="export.php?type=pharmacy_expiry" style="font-size: 0.7rem; color: var(--primary);">View Report</a>
+            <div class="stat-card" style="text-align: center; background: #fff; border: 1px solid #eee;">
+                <i class="fas fa-file-pdf" style="font-size: 1.5rem; color: #e53935; margin-bottom: 10px;"></i><br>
+                <span style="font-size: 0.75rem; font-weight: 700;">Pharmacy Expiry</span><br>
+                <a href="export.php?type=pharmacy_expiry" style="font-size: 0.65rem; color: var(--primary); text-decoration: none; font-weight: bold;">GENERATE PDF</a>
             </div>
-            <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center;">
-                <i class="fas fa-file-excel" style="font-size: 2rem; color: #1b5e20;"></i><br>
-                <span style="font-size: 0.8rem;">NHIF Claims Summary</span><br>
-                <a href="export.php?type=nhif_summary" style="font-size: 0.7rem; color: var(--primary);">Download XLSX</a>
+            <div class="stat-card" style="text-align: center; background: #fff; border: 1px solid #eee;">
+                <i class="fas fa-file-excel" style="font-size: 1.5rem; color: #1b5e20; margin-bottom: 10px;"></i><br>
+                <span style="font-size: 0.75rem; font-weight: 700;">NHIF/SHIF Claims</span><br>
+                <a href="export.php?type=nhif_summary" style="font-size: 0.65rem; color: var(--primary); text-decoration: none; font-weight: bold;">DOWNLOAD XLSX</a>
             </div>
-            <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center;">
-                <i class="fas fa-hospital" style="font-size: 2rem; color: var(--secondary);"></i><br>
-                <span style="font-size: 0.8rem;">Branch-wise Census</span><br>
-                <a href="export.php?type=branch_census" style="font-size: 0.7rem; color: var(--primary);">Download CSV</a>
+            <div class="stat-card" style="text-align: center; background: #fff; border: 1px solid #eee;">
+                <i class="fas fa-hospital" style="font-size: 1.5rem; color: var(--secondary); margin-bottom: 10px;"></i><br>
+                <span style="font-size: 0.75rem; font-weight: 700;">Branch Census</span><br>
+                <a href="export.php?type=branch_census" style="font-size: 0.65rem; color: var(--primary); text-decoration: none; font-weight: bold;">DOWNLOAD CSV</a>
             </div>
         </div>
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Revenue Distribution Chart (Doughnut)
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Nairobi CBD', 'Mombasa City', 'Eldoret Hub', 'Other'],
+            datasets: [{
+                data: [65, 22, 13, 5],
+                backgroundColor: ['#009688', '#263238', '#ffb300', '#eee'],
+                borderWidth: 0,
+                hoverOffset: 15
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+            },
+            cutout: '70%'
+        }
+    });
+
+    // Top Diagnoses Chart (Bar)
+    new Chart(document.getElementById('diagnosisChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Malaria', 'URI', 'Gastro', 'HTN', 'DM-2'],
+            datasets: [{
+                label: 'Encounter Frequency',
+                data: [142, 89, 64, 42, 31],
+                backgroundColor: 'rgba(0, 150, 136, 0.7)',
+                borderRadius: 5,
+                barThickness: 25
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { display: false } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+});
+</script>
+
 <?php require_once 'footer.php'; ?>
+

@@ -29,17 +29,32 @@ switch ($type) {
         }
         break;
 
-    case 'branch_census':
-        fputcsv($output, ['Branch ID', 'Branch Name', 'Total Patients Registered']);
-        $sql = "SELECT b.id, b.name, COUNT(p.id) as count FROM branches b LEFT JOIN patients p ON b.id = p.branch_id GROUP BY b.id";
+    case 'nhif_summary':
+        fputcsv($output, ['Patient Name', 'Patient ID/Passport', 'NHIF Card Number', 'Total Claims Count', 'Last Claim Date']);
+        $sql = "SELECT p.first_name, p.last_name, p.id_number, p.nhif_number, COUNT(b.id) as claims, MAX(b.created_at) as last_date 
+                FROM patients p 
+                JOIN billing b ON p.id = b.patient_id 
+                WHERE p.nhif_number IS NOT NULL AND p.nhif_number != ''
+                GROUP BY p.id";
         $res = $conn->query($sql);
         while ($row = $res->fetch_assoc()) {
-            fputcsv($output, [$row['id'], $row['name'], $row['count']]);
+            fputcsv($output, [$row['first_name'] . ' ' . $row['last_name'], $row['id_number'], $row['nhif_number'], $row['claims'], $row['last_date']]);
+        }
+        break;
+
+    case 'patients':
+        fputcsv($output, ['Reg Date', 'Patient No', 'Full Name', 'ID/Passport', 'Phone', 'Gender', 'DOB']);
+        $sql = "SELECT created_at, patient_number, first_name, last_name, id_number, phone, gender, dob FROM patients ORDER BY created_at DESC";
+        $res = $conn->query($sql);
+        while ($row = $res->fetch_assoc()) {
+            fputcsv($output, [$row['created_at'], $row['patient_number'], $row['first_name'] . ' ' . $row['last_name'], $row['id_number'], $row['phone'], $row['gender'], $row['dob']]);
         }
         break;
 
     default:
-        fputcsv($output, ['No data for this report level / Invalid type.']);
+        fputcsv($output, ['Report Export System - Error']);
+        fputcsv($output, ['Requested Type:', $type]);
+        fputcsv($output, ['Status:', 'Invalid Report Type or Access Denied']);
 }
 
 fclose($output);
